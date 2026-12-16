@@ -1416,6 +1416,10 @@
       }, { threshold: 0.12 });
       document.querySelectorAll(".reveal").forEach(el => io.observe(el));
     }
+
+    // Build the audio players before the visitor taps the PIN keypad.
+    // This lets the first real tap start the background song on mobile browsers.
+    initMainExperience();
   </script>
 </body>
 </html>
