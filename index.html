@@ -1332,6 +1332,14 @@
 
       if (hasTrack || hasVoice) {
         document.getElementById("music-section").classList.remove("hidden");
+        if (hasTrack) {
+          createLuxuryPlayer({
+            title: CFG.audio.trackTitle || "Our Song",
+            subtitle: CFG.audio.artistName || "",
+            src: CFG.audio.audioFile,
+            cover: CFG.audio.coverPhoto || "",
+            isVoice: false
+          });
         }
         if (hasVoice) {
           createLuxuryPlayer({
