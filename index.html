@@ -775,12 +775,12 @@
       audio: {
         trackTitle: "Our Song",
         artistName: "Add your favorite song in index.html",
-        audioFile: "", // Example: "./audio/song.mp3"
+        audioFile: "./audio/song.mp3", // Background music
         coverPhoto: "./photo7.png"
       },
       voiceMessage: {
         title: "A Voice Note For You",
-        audioFile: "" // Example: "./audio/voice-note.mp3"
+        audioFile: "./audio/voice-note.mp3" // Plays only when she taps Play
       },
 
       // 10. Finale & Hidden Easter Egg (tap the little star 5 times in the footer!)
@@ -891,6 +891,7 @@
     document.getElementById("lock-title").textContent = `Welcome, ${CFG.girlfriendName}`;
 
     let enteredPin = "";
+    let birthdayMusicStarted = false;
     const pinDots = document.querySelectorAll(".pin-dot");
     const pinDotsWrap = document.getElementById("pin-dots");
     const lockStatus = document.getElementById("lock-status");
@@ -944,7 +945,19 @@
       const b = document.createElement("button");
       b.className = "key-btn";
       b.textContent = k;
-      b.addEventListener("click", () => handleKey(k));
+      b.addEventListener("click", () => {
+        // Browsers block sound autoplay until the visitor interacts with the page.
+        // Start the background song on her first PIN-key tap.
+        if (!birthdayMusicStarted) {
+          const backgroundMusic = document.querySelector("#audio-container audio");
+          if (backgroundMusic) {
+            backgroundMusic.loop = true;
+            backgroundMusic.play().catch(() => {});
+            birthdayMusicStarted = true;
+          }
+        }
+        handleKey(k);
+      });
       keypadEl.appendChild(b);
     });
     document.getElementById("btn-hint").addEventListener("click", () => {
@@ -1258,6 +1271,7 @@
           </div>`;
 
         const audioEl = card.querySelector("audio");
+        if (!isVoice) audioEl.loop = true;
         const playBtn = card.querySelector(".play-circle-btn");
         const track = card.querySelector(".progress-track");
         const fill = card.querySelector(".progress-fill");
